@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopShield — Legal Protection for Shopify Sellers</title>
+<meta name="description" content="One Shopify app for privacy policies, cookie consent, accessibility & legal compliance. $9/month. Stop worrying about lawsuits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --surface-2: #f5f5f0;
+    --border: #e5e5dd;
+    --text: #1a1a18;
+    --text-muted: #71716b;
+    --accent: #5a3ec8;
+    --accent-light: #7c5ce7;
+    --accent-bg: rgba(90, 62, 200, 0.06);
+    --accent-border: rgba(90, 62, 200, 0.15);
+    --green: #16a34a;
+    --green-bg: rgba(22, 163, 74, 0.08);
+    --red: #dc2626;
+    --red-bg: rgba(220, 38, 38, 0.06);
+    --orange: #ea580c;
+    --shopify: #95bf47;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* --- NAV --- */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 0.75rem 2rem;
+    background: rgba(250, 250, 249, 0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .logo {
+    font-weight: 800; font-size: 1.15rem;
+    display: flex; align-items: center; gap: 0.6rem;
+    color: var(--text);
+  }
+  .logo-mark {
+    width: 30px; height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 15px;
+  }
+  .nav-right {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .shopify-badge {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: var(--surface-2);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+  .shopify-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--shopify);
+    border-radius: 50%;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-text {}
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--red-bg);
+    border: 1px solid rgba(220,38,38,0.15);
+    border-radius: 100px;
+    padding: 0.35rem 1rem;
+    font-size: 0.78rem;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  h1 .em {
+    background: linear-gradient(135deg, var(--accent), var(--accent-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 10px;
+    font-family: var(--font);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--text-muted); }
+
+  .hero-proof {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .hero-proof .check { color: var(--green); }
+
+  /* --- HERO VISUAL --- */
+  .hero-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.04);
+  }
+  .mock-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mock-header h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .mock-score {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.7rem;
+    border-radius: 8px;
+  }
+  .score-bad { background: var(--red-bg); color: var(--red); }
+  .score-good { background: var(--green-bg); color: var(--green); }
+
+  .mock-items { display: flex; flex-direction: column; gap: 0.6rem; }
+  .mock-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.7rem 0.85rem;
+    background: var(--surface-2);
+    border-radius: 10px;
+    font-size: 0.82rem;
+  }
+  .mock-item-left {
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .mock-status {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+  }
+  .status-fail { background: var(--red-bg); color: var(--red); }
+  .status-warn { background: rgba(234, 88, 12, 0.08); color: var(--orange); }
+  .status-pass { background: var(--green-bg); color: var(--green); }
+
+  /* --- PROBLEM --- */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+  }
+  .section-wide {
+    max-width: 1100px;
+  }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .section h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .section .lead {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    max-width: 580px;
+    margin-bottom: 2.5rem;
+    line-height: 1.7;
+  }
+
+  /* --- COMPARISON TABLE --- */
+  .compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin-top: 1.5rem;
+  }
+  .compare th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    border-bottom: 2px solid var(--border);
+  }
+  .compare th:last-child {
+    background: var(--accent-bg);
+    color: var(--accent);
+    border-radius: 8px 8px 0 0;
+  }
+  .compare td {
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .compare td:last-child {
+    background: var(--accent-bg);
+    font-weight: 600;
+  }
+  .compare tr:last-child td { border-bottom: none; }
+  .compare tr:last-child td:last-child { border-radius: 0 0 8px 8px; }
+  .compare .price-row td {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding-top: 1rem;
+    border-bottom: none;
+  }
+  .t-yes { color: var(--green); }
+  .t-no { color: var(--red); }
+
+  /* --- FEATURES --- */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .feature {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .feature:hover {
+    border-color: var(--accent-border);
+    box-shadow: 0 8px 30px rgba(90,62,200,0.06);
+  }
+  .feature-icon {
+    width: 40px; height: 40px;
+    background: var(--accent-bg);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .feature h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .feature p {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* --- HOW IT WORKS --- */
+  .steps {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .step-card {
+    flex: 1;
+    text-align: center;
+    padding: 1.5rem 1rem;
+  }
+  .step-num {
+    width: 36px; height: 36px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .step-card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .step-card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .step-arrow {
+    display: flex; align-items: center;
+    color: var(--border);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  /* --- PRICING --- */
+  .price-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+  .price-left {}
+  .price-amount {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1;
+    margin: 1rem 0 0.5rem;
+    letter-spacing: -0.03em;
+  }
+  .price-amount span {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .price-was {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+  }
+  .price-was s { color: var(--red); }
+  .price-right ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem 1.5rem;
+  }
+  .price-right li {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex; align-items: center; gap: 0.5rem;
+    padding: 0.25rem 0;
+  }
+  .price-right li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  /* --- WAITLIST FORM --- */
+  .waitlist-box {
+    background: var(--surface);
+    border: 2px solid var(--accent-border);
+    border-radius: 18px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .waitlist-box h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+  .waitlist-box > p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .wl-row {
+    display: flex; gap: 0.5rem;
+    max-width: 420px;
+    margin: 0 auto 0.75rem;
+  }
+  .wl-row input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .wl-row input:focus { border-color: var(--accent); }
+  .wl-row input::placeholder { color: #aaa; }
+  .wl-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .wl-success {
+    display: none;
+    padding: 1rem;
+  }
+  .wl-success.active { display: block; }
+  .wl-success .big-check { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .wl-success h4 { font-size: 1.1rem; margin-bottom: 0.25rem; }
+  .wl-success p { color: var(--text-muted); font-size: 0.85rem; }
+
+  /* --- FOOTER --- */
+  footer {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 7rem 1.25rem 3rem; }
+    .hero-visual { order: -1; }
+    .steps { flex-direction: column; }
+    .step-arrow { display: none; }
+    .price-section { grid-template-columns: 1fr; gap: 2rem; }
+    .price-right ul { grid-template-columns: 1fr; }
+    .section { padding: 3.5rem 1.25rem; }
+    .wl-row { flex-direction: column; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+    .compare { font-size: 0.78rem; }
+    .compare th, .compare td { padding: 0.5rem 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-mark">🛒</div>
+    ShopShield
+  </div>
+  <div class="nav-right">
+    <div class="shopify-badge">
+      <span class="dot"></span>
+      Built for Shopify
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">
+      ⚠️ 5,000+ ADA lawsuits filed in 2025 — e-commerce is the #1 target
+    </div>
+
+    <h1>Your Shopify store needs <span class="em">legal protection</span></h1>
+
+    <p class="hero-sub">
+      Privacy policies, cookie consent, accessibility, return policies — one app handles all the legal stuff so you can focus on selling.
+    </p>
+
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="scrollToWaitlist()">
+        Join Waitlist — Free
+      </button>
+      <a href="#how" class="btn btn-ghost">See how it works ↓</a>
+    </div>
+
+    <p class="hero-proof">
+      <span class="check">✓</span> Launching soon · $9/month · 1-click Shopify install
+    </p>
+  </div>
+
+  <!-- MOCK UI -->
+  <div class="hero-visual">
+    <div class="mock-header">
+      <h4>🛒 mystore.myshopify.com</h4>
+      <span class="mock-score score-bad">Score: D</span>
+    </div>
+    <div class="mock-items">
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>🍪</span> Cookie Consent Banner
+        </div>
+        <span class="mock-status status-fail">MISSING</span>
+      </div>
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>📄</span> Privacy Policy
+        </div>
+        <span class="mock-status status-warn">OUTDATED</span>
+      </div>
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>♿</span> Accessibility (WCAG)
+        </div>
+        <span class="mock-status status-fail">23 ISSUES</span>
+      </div>
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>📦</span> Return/Refund Policy
+        </div>
+        <span class="mock-status status-pass">OK</span>
+      </div>
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>🔒</span> Terms of Service
+        </div>
+        <span class="mock-status status-fail">MISSING</span>
+      </div>
+      <div class="mock-item">
+        <div class="mock-item-left">
+          <span>🤖</span> AI Content Disclosure
+        </div>
+        <span class="mock-status status-warn">NEEDED BY 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM: COMPARISON -->
+<section class="section section-wide">
+  <div class="section-label">The Problem</div>
+  <h2>You're paying $100+/month for 4 separate tools</h2>
+  <p class="lead">Cookie consent, privacy policies, accessibility, terms of service — each one is a different subscription. ShopShield replaces them all.</p>
+
+  <table class="compare">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>CookieYes</th>
+        <th>Termly</th>
+        <th>accessiBe</th>
+        <th>ShopShield ✨</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cookie Consent Banner</td>
+        <td class="t-yes">✓</td>
+        <td class="t-yes">✓</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr>
+        <td>Privacy Policy Generator</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr>
+        <td>Accessibility Check</td>
+        <td class="t-no">✗</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr>
+        <td>Terms of Service</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr>
+        <td>Return/Refund Policy</td>
+        <td class="t-no">✗</td>
+        <td class="t-no">✗</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr>
+        <td>Shopify Native</td>
+        <td class="t-no">✗</td>
+        <td class="t-no">✗</td>
+        <td class="t-no">✗</td>
+        <td class="t-yes">✓</td>
+      </tr>
+      <tr class="price-row">
+        <td>Monthly Cost</td>
+        <td>$10–55</td>
+        <td>$14–20</td>
+        <td>$41+</td>
+        <td style="color: var(--accent);">$9</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FEATURES -->
+<section class="section section-wide">
+  <div class="section-label">What You Get</div>
+  <h2>Everything your store needs to stay legal</h2>
+  <p class="lead">Install once, forget about compliance. ShopShield monitors your store and updates everything automatically.</p>
+
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon">🍪</div>
+      <h4>Smart Cookie Banner</h4>
+      <p>Auto-detects all cookies and trackers on your store. Shows the right consent banner based on visitor's country. GDPR, CCPA, LGPD compliant.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📄</div>
+      <h4>AI Policy Generator</h4>
+      <p>Generates privacy policy, terms of service, and return policy tailored to YOUR store. Auto-updates when you add new products or integrations.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">♿</div>
+      <h4>Accessibility Scanner</h4>
+      <p>Scans your store for WCAG 2.1 AA issues weekly. Gives you plain-English fix instructions. Not a fake overlay — real code-level guidance.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌍</div>
+      <h4>Multi-Country Compliance</h4>
+      <p>Selling globally? ShopShield detects visitor location and applies the right legal requirements — EU, US, UK, Brazil, Canada, and more.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h4>Compliance Dashboard</h4>
+      <p>One screen shows your store's legal health score. Green means safe. Red means action needed. No legal jargon — just clear status.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🔔</div>
+      <h4>Law Change Alerts</h4>
+      <p>New privacy law in California? Cookie rule change in EU? ShopShield alerts you and auto-updates your policies when possible.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-label">How It Works</div>
+  <h2>3 minutes from install to protected</h2>
+
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h4>Install from Shopify</h4>
+      <p>One click install from the Shopify App Store. No code needed. Works with any theme.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h4>Auto-scan your store</h4>
+      <p>ShopShield scans your entire store — cookies, policies, accessibility, trackers — in under 60 seconds.</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h4>One-click fix</h4>
+      <p>Cookie banner installed, policies generated, issues flagged. Your store is legally protected. Ongoing monitoring included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="section-label">Pricing</div>
+  <h2>One price. Everything included.</h2>
+
+  <div class="price-section">
+    <div class="price-left">
+      <div class="section-label" style="margin-bottom: 0;">Early Bird Price</div>
+      <div class="price-amount">$9 <span>/month</span></div>
+      <p class="price-was">Replaces tools costing <s>$100+/month</s> combined</p>
+      <button class="btn btn-primary" onclick="scrollToWaitlist()" style="width: 100%;">
+        Join Waitlist — Lock In $9/mo
+      </button>
+      <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;">
+        Early waitlist members get the $9 price locked forever. Price increases at public launch.
+      </p>
+    </div>
+    <div class="price-right">
+      <ul>
+        <li>Cookie consent banner (GDPR/CCPA)</li>
+        <li>Privacy policy auto-generated</li>
+        <li>Terms of service auto-generated</li>
+        <li>Return/refund policy</li>
+        <li>Accessibility scanner (weekly)</li>
+        <li>Multi-country compliance</li>
+        <li>Compliance dashboard</li>
+        <li>Law change alerts</li>
+        <li>Shopify native integration</li>
+        <li>Email support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section class="section" id="waitlist">
+  <div class="waitlist-box">
+    <div id="wl-form">
+      <h3>🛡️ Get Early Access</h3>
+      <p>Be the first to protect your Shopify store. Early members lock in $9/month forever.</p>
+      <div class="wl-row">
+        <input type="url" id="wl-store" placeholder="yourstore.myshopify.com" />
+      </div>
+      <div class="wl-row">
+        <input type="email" id="wl-email" placeholder="your@email.com" />
+        <button class="btn btn-primary" id="wl-btn">Join Waitlist</button>
+      </div>
+      <p class="wl-note">No spam. We'll only email you when ShopShield is ready to install.</p>
+    </div>
+    <div id="wl-done" class="wl-success">
+      <div class="big-check">🎉</div>
+      <h4>You're on the list!</h4>
+      <p>We'll email you when ShopShield launches. Your $9/month price is locked in.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 ShopShield</span>
+  <span>Not affiliated with Shopify Inc. · Not legal advice.</span>
+</footer>
+
+<script>
+  function scrollToWaitlist() {
+    document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    document.getElementById('wl-store').focus();
+  }
+
+  document.getElementById('wl-btn').addEventListener('click', async () => {
+    const store = document.getElementById('wl-store').value.trim();
+    const email = document.getElementById('wl-email').value.trim();
+
+    if (!email || !email.includes('@')) {
+      document.getElementById('wl-email').style.borderColor = 'var(--accent)';
+      return;
+    }
+
+    const btn = document.getElementById('wl-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving...';
+
+    try {
+      const res = await fetch('https://nwcmdjghfconbnwqgzmf.supabase.co/rest/v1/leads', {
+        method: 'POST',
+        headers: {
+          'apikey': 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Y21kamdoZmNvbmJud3Fnem1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzU4NTksImV4cCI6MjA4NzUxMTg1OX0.tUarzQSvF6G8awAepNpZOxXdUeU4krShudw4Urf8JyM',
+          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im53Y21kamdoZmNvbmJud3Fnem1mIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE5MzU4NTksImV4cCI6MjA4NzUxMTg1OX0.tUarzQSvF6G8awAepNpZOxXdUeU4krShudw4Urf8JyM',
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({ source: 'shopshield', email, url: store || null })
+      });
+    } catch (e) {
+      const fallback = JSON.parse(localStorage.getItem('shopshield_leads') || '[]');
+      fallback.push({ store, email, ts: new Date().toISOString() });
+      localStorage.setItem('shopshield_leads', JSON.stringify(fallback));
+    }
+
+    document.getElementById('wl-form').style.display = 'none';
+    document.getElementById('wl-done').classList.add('active');
+  });
+
+  document.getElementById('wl-email').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('wl-btn').click();
+  });
+</script>
+
+</body>
+</html>
